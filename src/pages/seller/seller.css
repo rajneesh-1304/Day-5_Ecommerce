@@ -1,20 +1,53 @@
-.container{
-    height: 20vh;
-    display: flex;
-    padding: 40px 40px;
-    width: 100vw;
-    box-sizing: border-box;
-    justify-content: space-between;
+.container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.heading {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.add_product_button {
+  padding: 8px 16px;
+  background-color: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.home{
+    margin-top: 20px;
 }
 
 .logout_button {
-    height: 5vh;
+  padding: 8px 16px;
   background-color: #e53935;
   color: #fff;
   border: none;
-  padding: 10px 22px;
-  font-size: 16px;
-  font-weight: 500;
   border-radius: 6px;
   cursor: pointer;
+  font-size: 14px;
+}
+
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  margin-bottom: 10px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
 }

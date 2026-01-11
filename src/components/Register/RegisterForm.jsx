@@ -32,7 +32,6 @@ const RegisterUserSchema = z.object({
 
 export default function RegisterForm() {
     const users = useSelector((state) => state.users.users);
-    const [role, setRole] = useState('customer');
     const dispatch = useDispatch();
     const [snackbarOpen, setSnackbarOpen] = useState(false);
     const [snackbarMessage, setSnackbarMessage] = useState('');
@@ -52,18 +51,16 @@ export default function RegisterForm() {
         const existingUser = users.find(u => u.email === data.email);
         if (existingUser) {
             setSnackbarMessage('User already exists, please enter different data');
-            console.log(role);
             setSnackbarOpen(true);
         } else {
             dispatch(registerUser(data));
             setSnackbarMessage('Registered successfully!');
-            console.log(role);
             setSnackbarOpen(true);
+            setTimeout(() => {
+                handleLogin();
+            }, 1500);
         }
     }
-    const handleChange = (event) => {
-        setRole(event.target.value);
-    };
     const {
         register,
         handleSubmit,
@@ -125,9 +122,7 @@ export default function RegisterForm() {
                                 labelId="demo-simple-select-label"
                                 label="Role"
                                 id="demo-simple-select"
-                                value={role}
                                 {...register('role')}
-                                onChange={handleChange}
                             >
                                 <MenuItem value="seller">Seller</MenuItem>
                                 <MenuItem value="customer">Customer</MenuItem>

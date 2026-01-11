@@ -1,25 +1,29 @@
 import React, { useState, useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { addToCart } from '../redux/slice/slice';
 
-const Card = ({ id, title, thumbnail, price, cartItems, setCartItems }) => {
+const Card = ({ id, title, thumbnail, price, stock}) => {
     const navigate = useNavigate();
-    const [added, setAdded] = useState(false);
-
-    // useEffect(() => {
-    //     const exists = cartItems.find(item => item.id === id);
-    //     if (exists) setAdded(true);
-    // }, [cartItems, id]);
+    const dispatch = useDispatch();
+    const cartItems = useSelector(state => state.users.cart);
+    const isSeller=useSelector(state => state.users.isSeller);
+    const added = cartItems.some(item => item.id === id);
 
     const handleClick = () => {
         navigate(`/product/${id}`)
     }
 
-    const addItem = () => {
+    const handleAddToCart = () => {
         if (!added) {
-            setCartItems([...cartItems, { id, title, thumbnail, price, quantity: 1 }]);
-            setAdded(true);
+            dispatch(addToCart({ id, title, thumbnail, price, stock }));
         }
     }
+
+    const handleUpdateProduct = () => {
+  navigate(`/update-product/${id}`); 
+};
+
 
     return (
         <div className='card'>
@@ -29,10 +33,18 @@ const Card = ({ id, title, thumbnail, price, cartItems, setCartItems }) => {
                 <button className='product_detail' onClick={handleClick}>Product Detail</button>
             </div>
             <div className='price'>
-                <p className='amount'>Stock: {price}</p>
-                <button className='cart_button' onClick={addItem}>
-                    {added ? '✅ Added' : '🛒 Add'}
-                </button>
+                {isSeller ? <p className='amount'>Stock: {stock}</p> :
+                <p className='amount'>Price: ${price}</p> 
+                }
+                
+                 {isSeller ? 
+          <button className='cart_button' onClick={handleUpdateProduct}>
+            ✏️ Update
+          </button>:
+          <button className='cart_button' onClick={handleAddToCart}>
+            {added ? '✅ Added' : '🛒 Add'}
+          </button>
+        }
             </div>
         </div>
     )
